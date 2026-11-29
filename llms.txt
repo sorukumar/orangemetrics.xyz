@@ -1,0 +1,13 @@
+# OrangeMetrics
+
+> Enterprise data engineering, OPulse executive intelligence, and custom AI evaluation harnesses.
+
+- Website: https://orangemetrics.xyz/
+- Open-Source Research Partner: [Bitcoin Data Labs](https://bitcoindatalabs.org/) (501(c)(3) non-profit)
+
+## Leadership
+- **Saurabh Kumar — Founder**: Data and AI executive (Austin, TX) with over 20 years of leadership across PayPal (product optimization and growth), Realtor.com (Head of Experimentation), and HSBC (credit risk), and founder of Bitcoin Data Labs.
+  - Canonical profile: https://sorukumar.com/
+  - LinkedIn: https://www.linkedin.com/in/sorukumar/
+  - ORCID: https://orcid.org/0009-0004-7944-3492
+  - Google Scholar: https://scholar.google.com/citations?user=oaY9a0UAAAAJ&hl=en
