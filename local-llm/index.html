@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="max-image-preview:large">
+    <title>Private Local LLM Deployment for Data Analysis — OrangeMetrics</title>
+    <meta name="description" content="Architect private open-weight local LLMs over DuckDB, Parquet, and MCP with deterministic verification for enterprise data analysis. Led by Saurabh Kumar.">
+    <meta name="keywords" content="local LLM deployment, enterprise data analysis, custom AI evaluation harnesses, open-weight LLMs, DuckDB analytics, fractional CDO, OPulse, OrangeMetrics">
+    <link rel="canonical" href="https://orangemetrics.xyz/local-llm/">
+    <meta property="og:title" content="Private Local LLM Deployment for Data Analysis — OrangeMetrics">
+    <meta property="og:description" content="Architect private open-weight local LLMs over DuckDB, Parquet, and MCP with deterministic verification for enterprise data analysis. Led by Saurabh Kumar.">
+    <meta property="og:url" content="https://orangemetrics.xyz/local-llm/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sorukumar">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <meta name="theme-color" content="#FF8B5E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .subpage-hero { padding: 8.5rem 0 3.5rem; background: var(--gradient-hero); border-bottom: 1px solid var(--border-color); }
+        .subpage-hero .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange-primary); font-weight: 600; margin-bottom: 0.75rem; }
+        .subpage-hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 1rem; color: var(--text-primary); max-width: 820px; }
+        .subpage-hero p.lead { font-size: 1.12rem; color: var(--text-secondary); max-width: 720px; line-height: 1.65; margin: 0 0 1.75rem; }
+        .subpage-body { padding: 4rem 0; background: var(--background-primary); }
+        .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0 3rem; }
+        .pillar-card { background: var(--card-background); border: var(--card-border); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-sm); }
+        .pillar-card h3 { margin: 0 0 0.65rem; font-size: 1.15rem; color: var(--text-primary); }
+        .pillar-card p { margin: 0; color: var(--text-secondary); font-size: 0.96rem; line-height: 1.65; }
+        .spec-block { background: var(--card-background); border: var(--card-border); border-radius: 12px; padding: 2rem; margin: 2rem 0; box-shadow: var(--shadow-sm); }
+        .spec-block h2 { margin: 0 0 1rem; font-size: 1.45rem; color: var(--text-primary); }
+        .spec-block ul { padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.75; }
+        .spec-block li { margin-bottom: 0.65rem; }
+        .spec-block a { color: var(--orange-dark); font-weight: 500; }
+        .nav-links a.active { color: var(--orange-primary); font-weight: 600; }
+        .arch-diagram { background: #18181b; color: #f4f4f5; border-radius: 10px; padding: 1.35rem 1.5rem; font-family: var(--font-mono); font-size: 0.86rem; overflow-x: auto; line-height: 1.65; margin: 1.25rem 0; }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://orangemetrics.xyz/local-llm/#webpage",
+            "url": "https://orangemetrics.xyz/local-llm/",
+            "name": "Private Local LLM Deployment for Data Analysis \u2014 OrangeMetrics",
+            "description": "Deploy private, open-weight local LLMs paired with DuckDB, Parquet, MCP tools, and deterministic verification for enterprise quantitative data analysis.",
+            "dateModified": "2026-12-28"
+        },
+        {
+            "@type": "Service",
+            "name": "Private Local LLM Deployment & Data Analysis Architecture",
+            "provider": {
+                "@id": "https://orangemetrics.xyz/#organization",
+                "@type": "Organization",
+                "name": "OrangeMetrics",
+                "url": "https://orangemetrics.xyz/"
+            },
+            "serviceType": "Local LLM Engineering & Enterprise Data Analysis",
+            "areaServed": "US"
+        },
+        {
+            "@type": "Person",
+            "@id": "https://sorukumar.com/#saurabh-kumar",
+            "name": "Saurabh Kumar",
+            "url": "https://sorukumar.com/"
+        }
+    ]
+}
+    </script>
+</head>
+<body>
+    <header role="banner">
+        <nav class="container">
+            <div class="logo">
+                <a href="../" aria-label="OrangeMetrics Home"><img src="../assets/logo.png" alt="OrangeMetrics Logo"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../#ai-products">Platform</a></li>
+                <li><a href="../local-llm/" class="active">Local LLMs</a></li>
+                <li><a href="../evaluations/" class="">Evaluations</a></li>
+                <li><a href="../#enterprise-consulting">Advisory</a></li>
+                <li><a href="../#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="subpage-hero">
+            <div class="container">
+                <p class="eyebrow">OrangeMetrics · Sovereign AI Infrastructure</p>
+                <h1>Private Local LLMs Engineered for Real Data Analysis.</h1>
+                <p class="lead">Generic cloud chatbots fail on proprietary financial, operational, and SQL workloads — either leaking sensitive data or hallucinating numbers. We architect open-weight local LLM stacks grounded in DuckDB, Parquet, MCP interfaces, and deterministic code verification.</p>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                    <a href="https://calendar.app.google/GHjmtNUndX1VkKG6A" target="_blank" rel="noopener" class="cta-button">Schedule an Architecture Call</a>
+                    <a href="../evaluations/" class="cta-button secondary-cta">See Evaluation Harnesses</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="subpage-body">
+            <div class="container">
+                <div class="pillar-grid">
+                    <div class="pillar-card">
+                        <h3>1. Zero Data Exfiltration</h3>
+                        <p>Deploy quantized and full-precision open-weight models inside your own VPC or on-premise GPU servers. Proprietary filings, customer tables, and risk models never leave your security boundary.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h3>2. DuckDB + MCP Analytical Grounding</h3>
+                        <p>LLMs should orchestrate queries, never guess arithmetic. We pair compact local models with DuckDB analytical layers and Model Context Protocol (MCP) tools so every aggregate is computed deterministically.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h3>3. Quantization &amp; Hardware Efficiency</h3>
+                        <p>Right-sizing model families, context distillation, and quantization tradeoffs (BF16 to 4-bit GGUF) so production teams achieve predictable latency and unit economics on modest GPU footprints.</p>
+                    </div>
+                </div>
+
+                <div class="spec-block">
+                    <h2>Reference Stack: Verifiable Local Analyst Pipeline</h2>
+                    <div class="arch-diagram">[Proprietary Warehouses / Parquet / SEC iXBRL]
+        |
+        v
+[Deterministic Ingestion &amp; Schema Layer: DuckDB + MCP Server]
+        |
+        v
+[Private Open-Weight LLM (On-Prem GPU / VPC) + Structured Tool Calling]
+        |
+        v
+[Deterministic Verifier &amp; Audit Gate: SQL / Schema / Citation Checks]
+        |
+        v
+[OPulse Executive Views &amp; Reproducible Audit Trail]</div>
+                    <ul>
+                        <li><strong>Open-Source Proof in Production:</strong> See <a href="https://pypi.org/project/bitcoindatalabs-mcp/" target="_blank" rel="noopener">bitcoindatalabs-mcp</a> (zero-clone DuckDB MCP server over 11 open repositories) and <a href="https://github.com/bitcoindatalabs/edgar-eval" target="_blank" rel="noopener">edgar-eval</a> (deterministic SEC iXBRL factsheet extraction and evaluation harness).</li>
+                        <li><strong>Led by <a href="https://sorukumar.com/">Saurabh Kumar</a>:</strong> Over 20 years leading data, experimentation, and financial optimization across PayPal, News Corp's Realtor.com, and HSBC — combining institutional analytics rigor with hands-on local-LLM engineering.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../assets/logo.png" alt="OrangeMetrics Logo">
+                    </div>
+                    <p>Enterprise data engineering, private local LLM deployments, and deterministic AI evaluation harnesses. Founded by <a href="https://sorukumar.com/">Saurabh Kumar</a>.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform &amp; Advisory</h4>
+                    <ul>
+                        <li><a href="../local-llm/">Private Local LLMs</a></li>
+                        <li><a href="../evaluations/">AI Evaluation Harnesses</a></li>
+                        <li><a href="../#enterprise-consulting">Fractional CDO</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Research &amp; Leadership</h4>
+                    <ul>
+                        <li><a href="https://sorukumar.com/">Saurabh Kumar</a></li>
+                        <li><a href="https://sorukumar.com/writing/">Writing &amp; Books</a></li>
+                        <li><a href="https://bitcoindatalabs.org/">Bitcoin Data Labs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 OrangeMetrics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

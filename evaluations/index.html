@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="max-image-preview:large">
+    <title>Custom AI Evaluation Harnesses &amp; Benchmarks — OrangeMetrics</title>
+    <meta name="description" content="Deterministic AI evaluation harnesses, sealed holdout benchmarks, and open-source tooling (edgar-eval, bitcoindatalabs-mcp) led by Saurabh Kumar at OrangeMetrics.">
+    <meta name="keywords" content="local LLM deployment, enterprise data analysis, custom AI evaluation harnesses, open-weight LLMs, DuckDB analytics, fractional CDO, OPulse, OrangeMetrics">
+    <link rel="canonical" href="https://orangemetrics.xyz/evaluations/">
+    <meta property="og:title" content="Custom AI Evaluation Harnesses &amp; Benchmarks — OrangeMetrics">
+    <meta property="og:description" content="Deterministic AI evaluation harnesses, sealed holdout benchmarks, and open-source tooling (edgar-eval, bitcoindatalabs-mcp) led by Saurabh Kumar at OrangeMetrics.">
+    <meta property="og:url" content="https://orangemetrics.xyz/evaluations/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@sorukumar">
+    <link rel="icon" type="image/x-icon" href="../assets/favicon.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <meta name="theme-color" content="#FF8B5E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        .subpage-hero { padding: 8.5rem 0 3.5rem; background: var(--gradient-hero); border-bottom: 1px solid var(--border-color); }
+        .subpage-hero .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--orange-primary); font-weight: 600; margin-bottom: 0.75rem; }
+        .subpage-hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin: 0 0 1rem; color: var(--text-primary); max-width: 820px; }
+        .subpage-hero p.lead { font-size: 1.12rem; color: var(--text-secondary); max-width: 720px; line-height: 1.65; margin: 0 0 1.75rem; }
+        .subpage-body { padding: 4rem 0; background: var(--background-primary); }
+        .pillar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0 3rem; }
+        .pillar-card { background: var(--card-background); border: var(--card-border); border-radius: 12px; padding: 1.75rem; box-shadow: var(--shadow-sm); }
+        .pillar-card h3 { margin: 0 0 0.65rem; font-size: 1.15rem; color: var(--text-primary); }
+        .pillar-card p { margin: 0; color: var(--text-secondary); font-size: 0.96rem; line-height: 1.65; }
+        .spec-block { background: var(--card-background); border: var(--card-border); border-radius: 12px; padding: 2rem; margin: 2rem 0; box-shadow: var(--shadow-sm); }
+        .spec-block h2 { margin: 0 0 1rem; font-size: 1.45rem; color: var(--text-primary); }
+        .spec-block ul { padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.75; }
+        .spec-block li { margin-bottom: 0.65rem; }
+        .spec-block a { color: var(--orange-dark); font-weight: 500; }
+        .nav-links a.active { color: var(--orange-primary); font-weight: 600; }
+        .arch-diagram { background: #18181b; color: #f4f4f5; border-radius: 10px; padding: 1.35rem 1.5rem; font-family: var(--font-mono); font-size: 0.86rem; overflow-x: auto; line-height: 1.65; margin: 1.25rem 0; }
+    </style>
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebPage",
+            "@id": "https://orangemetrics.xyz/evaluations/#webpage",
+            "url": "https://orangemetrics.xyz/evaluations/",
+            "name": "Custom AI Evaluation Harnesses & Benchmarks \u2014 OrangeMetrics",
+            "description": "Deterministic AI evaluation harnesses, pre-registered task suites, and open-source tooling (edgar-eval, bitcoindatalabs-mcp) built from 20+ years of experimentation leadership.",
+            "dateModified": "2026-12-28"
+        },
+        {
+            "@type": "Service",
+            "name": "Custom AI Evaluation Harnesses",
+            "provider": {
+                "@id": "https://orangemetrics.xyz/#organization",
+                "@type": "Organization",
+                "name": "OrangeMetrics",
+                "url": "https://orangemetrics.xyz/"
+            },
+            "serviceType": "AI Evaluation & Quantitative Benchmarking"
+        },
+        {
+            "@type": "SoftwareApplication",
+            "name": "edgar-eval",
+            "applicationCategory": "DeveloperApplication",
+            "url": "https://github.com/bitcoindatalabs/edgar-eval",
+            "author": {
+                "@id": "https://sorukumar.com/#saurabh-kumar",
+                "@type": "Person",
+                "name": "Saurabh Kumar",
+                "url": "https://sorukumar.com/"
+            },
+            "description": "Open-source deterministic SEC iXBRL factsheet extraction and evaluation harness for local open-weight models."
+        }
+    ]
+}
+    </script>
+</head>
+<body>
+    <header role="banner">
+        <nav class="container">
+            <div class="logo">
+                <a href="../" aria-label="OrangeMetrics Home"><img src="../assets/logo.png" alt="OrangeMetrics Logo"></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../#ai-products">Platform</a></li>
+                <li><a href="../local-llm/" class="">Local LLMs</a></li>
+                <li><a href="../evaluations/" class="active">Evaluations</a></li>
+                <li><a href="../#enterprise-consulting">Advisory</a></li>
+                <li><a href="../#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <section class="subpage-hero">
+            <div class="container">
+                <p class="eyebrow">OrangeMetrics · AI Evaluation Engineering</p>
+                <h1>Replace "Vibe Checks" With Deterministic AI Evaluation Harnesses.</h1>
+                <p class="lead">Public model leaderboards rarely predict how an LLM performs on your financial schemas, SQL tables, or operational edge cases. We apply two decades of enterprise experimentation discipline to build domain-specific evaluation harnesses before you deploy.</p>
+                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+                    <a href="https://calendar.app.google/GHjmtNUndX1VkKG6A" target="_blank" rel="noopener" class="cta-button">Discuss an Eval Harness</a>
+                    <a href="../local-llm/" class="cta-button secondary-cta">Local LLM Architecture</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="subpage-body">
+            <div class="container">
+                <div class="pillar-grid">
+                    <div class="pillar-card">
+                        <h3>Deterministic Verifiers First</h3>
+                        <p>Whenever correctness can be checked in code — SQL row equivalence, XBRL accounting identities, JSON schema validity, or formal invariants — we replace noisy LLM-as-a-judge scores with deterministic verifiers.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h3>Sealed Holdouts &amp; Anti-Leakage</h3>
+                        <p>Borrowed directly from scaled product experimentation at PayPal and Realtor.com: frozen benchmark hashes, blinded evaluation sets, and clear decision call-out thresholds before model tuning begins.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <h3>Cost, Latency &amp; Quantization Curves</h3>
+                        <p>We evaluate accuracy alongside unit cost, tail latency, and quantization degradation so leadership can make concrete build-vs-buy decisions between local open-weight models and frontier APIs.</p>
+                    </div>
+                </div>
+
+                <div class="spec-block">
+                    <h2>Open-Source Evaluation &amp; Data Infrastructure</h2>
+                    <ul>
+                        <li><strong><a href="https://github.com/bitcoindatalabs/edgar-eval" target="_blank" rel="noopener">edgar-eval</a>:</strong> Open-source deterministic SEC iXBRL factsheet scaffolding and evaluation harness exploring structured financial extraction with compact local models (<a href="https://bitcoindatalabs.github.io/edgar-eval/talks/ai-startup-rodeo-2026.html" target="_blank" rel="noopener">AI Startup Rodeo Austin 2026 talk</a>).</li>
+                        <li><strong><a href="https://pypi.org/project/bitcoindatalabs-mcp/" target="_blank" rel="noopener">bitcoindatalabs-mcp</a>:</strong> Zero-clone MCP server connecting AI agents directly to DuckDB analytical datasets with reproducible queries (<a href="https://doi.org/10.5281/zenodo.24285334" target="_blank" rel="noopener">Zenodo DOI</a>).</li>
+                        <li><strong><a href="https://sorukumar.com/writing/experimentation/" target="_blank" rel="noopener">The Art of Experimentation</a>:</strong> Founder <a href="https://sorukumar.com/">Saurabh Kumar</a>'s seven-essay playbook connecting scaled A/B testing governance to modern AI evaluation design.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <img src="../assets/logo.png" alt="OrangeMetrics Logo">
+                    </div>
+                    <p>Enterprise data engineering, private local LLM deployments, and deterministic AI evaluation harnesses. Founded by <a href="https://sorukumar.com/">Saurabh Kumar</a>.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform &amp; Advisory</h4>
+                    <ul>
+                        <li><a href="../local-llm/">Private Local LLMs</a></li>
+                        <li><a href="../evaluations/">AI Evaluation Harnesses</a></li>
+                        <li><a href="../#enterprise-consulting">Fractional CDO</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Research &amp; Leadership</h4>
+                    <ul>
+                        <li><a href="https://sorukumar.com/">Saurabh Kumar</a></li>
+                        <li><a href="https://sorukumar.com/writing/">Writing &amp; Books</a></li>
+                        <li><a href="https://bitcoindatalabs.org/">Bitcoin Data Labs</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 OrangeMetrics. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
