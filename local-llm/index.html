@@ -35,8 +35,10 @@
         .spec-block ul { padding-left: 1.25rem; color: var(--text-secondary); line-height: 1.75; }
         .spec-block li { margin-bottom: 0.65rem; }
         .spec-block a { color: var(--orange-dark); font-weight: 500; }
+        .footer-brand a { color: var(--orange-dark); font-weight: 500; text-decoration: none; }
+        .footer-brand a:hover { text-decoration: underline; }
         .nav-links a.active { color: var(--orange-primary); font-weight: 600; }
-        .arch-diagram { background: #18181b; color: #f4f4f5; border-radius: 10px; padding: 1.35rem 1.5rem; font-family: var(--font-mono); font-size: 0.86rem; overflow-x: auto; line-height: 1.65; margin: 1.25rem 0; }
+        pre.arch-diagram { background: #18181b; color: #f4f4f5; border-radius: 10px; padding: 1.35rem 1.5rem; font-family: var(--font-mono); font-size: 0.86rem; overflow-x: auto; line-height: 1.6; margin: 1.25rem 0; white-space: pre; }
     </style>
     <script type="application/ld+json">
 {
@@ -120,7 +122,7 @@
 
                 <div class="spec-block">
                     <h2>Reference Stack: Verifiable Local Analyst Pipeline</h2>
-                    <div class="arch-diagram">[Proprietary Warehouses / Parquet / SEC iXBRL]
+                    <pre class="arch-diagram">[Proprietary Warehouses / Parquet / SEC iXBRL]
         |
         v
 [Deterministic Ingestion &amp; Schema Layer: DuckDB + MCP Server]
@@ -132,7 +134,7 @@
 [Deterministic Verifier &amp; Audit Gate: SQL / Schema / Citation Checks]
         |
         v
-[OPulse Executive Views &amp; Reproducible Audit Trail]</div>
+[OPulse Executive Views &amp; Reproducible Audit Trail]</pre>
                     <ul>
                         <li><strong>Open-Source Proof in Production:</strong> See <a href="https://pypi.org/project/bitcoindatalabs-mcp/" target="_blank" rel="noopener">bitcoindatalabs-mcp</a> (zero-clone DuckDB MCP server over 11 open repositories) and <a href="https://github.com/bitcoindatalabs/edgar-eval" target="_blank" rel="noopener">edgar-eval</a> (deterministic SEC iXBRL factsheet extraction and evaluation harness).</li>
                         <li><strong>Led by <a href="https://sorukumar.com/">Saurabh Kumar</a>:</strong> Over 20 years leading data, experimentation, and financial optimization across PayPal, News Corp's Realtor.com, and HSBC — combining institutional analytics rigor with hands-on local-LLM engineering.</li>
